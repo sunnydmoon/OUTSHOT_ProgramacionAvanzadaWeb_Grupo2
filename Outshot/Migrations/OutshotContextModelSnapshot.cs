@@ -34,7 +34,6 @@ namespace Outshot.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Descripcion")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
@@ -71,11 +70,22 @@ namespace Outshot.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Pais")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Telefono")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("UsuarioId")
+                        .HasColumnType("int");
+
                     b.HasKey("ClienteId");
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique()
+                        .HasFilter("[UsuarioId] IS NOT NULL");
 
                     b.ToTable("Clientes");
                 });
@@ -228,7 +238,6 @@ namespace Outshot.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Descripcion")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
@@ -236,7 +245,6 @@ namespace Outshot.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ImagenUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Nombre")
@@ -285,6 +293,15 @@ namespace Outshot.Migrations
                     b.HasKey("UsuarioId");
 
                     b.ToTable("Usuarios");
+                });
+
+            modelBuilder.Entity("Outshot.Models.Cliente", b =>
+                {
+                    b.HasOne("Outshot.Models.Usuario", "Usuario")
+                        .WithOne("Cliente")
+                        .HasForeignKey("Outshot.Models.Cliente", "UsuarioId");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Outshot.Models.DetallePedido", b =>
@@ -395,6 +412,8 @@ namespace Outshot.Migrations
 
             modelBuilder.Entity("Outshot.Models.Usuario", b =>
                 {
+                    b.Navigation("Cliente");
+
                     b.Navigation("MovimientosInventario");
 
                     b.Navigation("Pedidos");
