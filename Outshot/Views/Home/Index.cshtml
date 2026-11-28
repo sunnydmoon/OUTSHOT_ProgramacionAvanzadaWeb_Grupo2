@@ -1,18 +1,18 @@
-﻿@{
+@{
     ViewData["Title"] = "Inicio";
 }
 
 <div class="page-header">
-    <h1 class="page-title">Panel administrativo</h1>
+    <h1 class="page-title">@(User.IsInRole("Administrador") ? "Panel administrativo" : "Inicio")</h1>
     <p class="page-subtitle">
-        Gestión general de OUTSHOT
+        @(User.IsInRole("Administrador") ? "Gestión general de OUTSHOT" : "Explorá OUTSHOT")
     </p>
 </div>
 
 <section class="outshot-welcome">
     <h1>Bienvenido a OUTSHOT</h1>
     <p>
-        Administrá la información de la tienda desde un solo lugar.
+        @(User.IsInRole("Administrador") ? "Administrá la información de la tienda desde un solo lugar." : "Explorá nuestros productos y categorías desde un solo lugar.")
     </p>
 </section>
 
@@ -29,7 +29,7 @@
         <h3>Categorías</h3>
 
         <p>
-            Organizá las categorías utilizadas para clasificar
+            @(User.IsInRole("Administrador") ? "Organizá las categorías utilizadas para clasificar" : "Explorá las categorías que agrupan")
             los productos de la tienda.
         </p>
     </a>
@@ -45,7 +45,7 @@
         <h3>Productos</h3>
 
         <p>
-            Registrá y administrá las prendas disponibles
+            @(User.IsInRole("Administrador") ? "Registrá y administrá las prendas disponibles" : "Consultá las prendas disponibles")
             dentro del catálogo de OUTSHOT.
         </p>
     </a>

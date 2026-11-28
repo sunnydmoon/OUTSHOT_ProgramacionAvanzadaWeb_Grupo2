@@ -1,3 +1,4 @@
+﻿using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -44,6 +45,8 @@ public class ProductosController : Controller
         return View(producto);
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public async Task<IActionResult> Create()
     {
         await CargarCategorias();
@@ -53,6 +56,7 @@ public class ProductosController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Create(
         [Bind("CategoriaId,Nombre,Descripcion,Precio,Activo")]
         Producto producto,
@@ -92,6 +96,8 @@ public class ProductosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -109,6 +115,7 @@ public class ProductosController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Edit(
         int id,
         [Bind("ProductoId,CategoriaId,Nombre,Descripcion,Precio,Activo")]
@@ -161,6 +168,8 @@ public class ProductosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -178,6 +187,7 @@ public class ProductosController : Controller
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var producto = await _context.Productos.FindAsync(id);

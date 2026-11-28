@@ -789,3 +789,7 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+.module-layout.single-column {
+    grid-template-columns: minmax(0, 1fr);
+}

@@ -57,7 +57,7 @@
     <section class="outshot-panel">
         <div class="panel-header">
             <h2>Información de la categoría</h2>
-            <p>Consultá los datos antes de realizar cambios.</p>
+            <p>Información general de la categoría seleccionada.</p>
         </div>
 
         <div class="panel-body">
@@ -70,17 +70,25 @@
                 @(Model.Activo ? "Activa" : "Inactiva")
             </p>
 
+
+            @if (User.IsInRole("Administrador"))
+            {
             <p class="text-muted">
                 Podés modificar la información de esta categoría
                 desde la opción Editar categoría.
             </p>
+            }
 
             <div class="d-flex align-items-center gap-3 mt-4">
+
+                @if (User.IsInRole("Administrador"))
+                {
                 <a asp-action="Edit"
                    asp-route-id="@Model.CategoriaId"
                    class="outshot-btn">
                     Editar categoría
                 </a>
+                }
 
                 <a asp-action="Index">
                     Volver a categorías

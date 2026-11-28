@@ -89,11 +89,15 @@
             </dl>
 
             <div class="d-flex align-items-center gap-3 mt-4">
+
+                @if (User.IsInRole("Administrador"))
+                {
                 <a asp-action="Edit"
                    asp-route-id="@Model.ProductoId"
                    class="outshot-btn">
                     Editar producto
                 </a>
+                }
 
                 <a asp-action="Index">
                     Volver a productos

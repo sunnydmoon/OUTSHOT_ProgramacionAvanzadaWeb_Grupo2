@@ -1,3 +1,4 @@
+﻿using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -36,6 +37,8 @@ public class CategoriasController : Controller
         return View(categoria);
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public IActionResult Create()
     {
         return View();
@@ -43,6 +46,7 @@ public class CategoriasController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Create(
         [Bind("Nombre,Descripcion,Activo")] Categoria categoria)
     {
@@ -69,6 +73,8 @@ public class CategoriasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -84,6 +90,7 @@ public class CategoriasController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> Edit(
         int id,
         [Bind("CategoriaId,Nombre,Descripcion,Activo")] Categoria categoria)
@@ -112,6 +119,8 @@ public class CategoriasController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [Authorize(Roles = "Administrador")]
+
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -128,6 +137,7 @@ public class CategoriasController : Controller
 
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Administrador")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var categoria = await _context.Categorias.FindAsync(id);
