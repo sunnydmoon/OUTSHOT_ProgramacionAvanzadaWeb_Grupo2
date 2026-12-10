@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Outshot.Data;
 using Outshot.Models;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize(Roles = "Administrador")]
 public class CategoriasController : Controller
 {
     private readonly OutshotContext _context;
@@ -13,6 +15,33 @@ public class CategoriasController : Controller
         _context = context;
     }
 
+    // Catálogo público de categorías con búsqueda
+    [AllowAnonymous]
+    public async Task<IActionResult> Catalogo(string? busqueda)
+    {
+        var consulta = _context.Categorias
+            .Where(c => c.Activo);
+
+        if (!string.IsNullOrWhiteSpace(busqueda))
+        {
+            busqueda = busqueda.Trim();
+
+            consulta = consulta.Where(c =>
+                c.Nombre.Contains(busqueda) ||
+                (c.Descripcion != null &&
+                 c.Descripcion.Contains(busqueda)));
+        }
+
+        var categorias = await consulta
+            .OrderBy(c => c.Nombre)
+            .ToListAsync();
+
+        ViewData["Busqueda"] = busqueda;
+
+        return View(categorias);
+    }
+
+    // Administración de categorías: solo administrador
     public async Task<IActionResult> Index()
     {
         var categorias = await _context.Categorias
