@@ -789,3 +789,110 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================
+   PANEL: PRODUCTOS DISPONIBLES
+   ========================= */
+
+.panel-productos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.panel-header-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.producto-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.producto-mini-card {
+    border: 1px solid var(--outshot-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--outshot-white);
+    display: flex;
+    flex-direction: column;
+}
+
+.producto-mini-imagen {
+    height: 140px;
+    background-color: var(--outshot-pink-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--outshot-gray);
+    font-size: 12px;
+}
+
+    .producto-mini-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.producto-mini-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px;
+}
+
+.producto-mini-categoria {
+    color: var(--outshot-gray);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.producto-mini-nombre {
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.producto-mini-precio {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--outshot-pink);
+    margin-bottom: 4px;
+}
+
+.producto-reciente-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .producto-reciente-lista li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--outshot-border);
+    }
+
+        .producto-reciente-lista li:last-child {
+            border-bottom: none;
+        }
+
+.producto-reciente-fecha {
+    display: block;
+    color: var(--outshot-gray);
+    font-size: 12px;
+}
+
+@media (max-width: 992px) {
+    .panel-productos-grid {
+        grid-template-columns: 1fr;
+    }
+}

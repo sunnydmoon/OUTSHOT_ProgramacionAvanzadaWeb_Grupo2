@@ -1,0 +1,150 @@
+﻿@model Outshot.ViewModels.ProductosPanelViewModel
+
+<div class="panel-productos-grid">
+
+    <!-- Productos disponibles en la tienda -->
+    <section class="outshot-panel">
+
+        <div class="panel-header panel-header-acciones">
+            <div>
+                <h2>Productos disponibles</h2>
+                <p>
+                    @Model.TotalDisponibles producto(s) activos con existencias en la tienda.
+                </p>
+            </div>
+
+            <a asp-controller="Inventarios"
+               asp-action="Index"
+               asp-route-estado="disponible"
+               class="btn btn-outline-dark btn-sm">
+                Ver inventario
+            </a>
+        </div>
+
+        <div class="panel-body">
+
+            @if (Model.Disponibles.Any())
+            {
+                <div class="producto-mini-grid">
+
+                    @foreach (var producto in Model.Disponibles)
+                    {
+                        int existencias = producto.Inventario?.Existencias ?? 0;
+                        int minimo = producto.Inventario?.StockMinimo ?? 0;
+
+                        <div class="producto-mini-card">
+
+                            <div class="producto-mini-imagen">
+                                @if (!string.IsNullOrWhiteSpace(producto.ImagenUrl))
+                                {
+                                    <img src="@Url.Content("~/images/productos/" + producto.ImagenUrl)"
+                                         alt="@producto.Nombre" />
+                                }
+                                else
+                                {
+                                    <span>Sin imagen</span>
+                                }
+                            </div>
+
+                            <div class="producto-mini-info">
+                                <span class="producto-mini-categoria">
+                                    @(producto.Categoria?.Nombre ?? "Sin categoría")
+                                </span>
+
+                                <strong class="producto-mini-nombre">
+                                    @producto.Nombre
+                                </strong>
+
+                                <span class="producto-mini-precio">
+                                    ₡@producto.Precio.ToString("N2")
+                                </span>
+
+                                @if (existencias <= minimo)
+                                {
+                                    <span class="status-warning">
+                                        Stock bajo: @existencias
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status-active">
+                                        @existencias disponibles
+                                    </span>
+                                }
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    No hay productos disponibles. Registrá inventario para
+                    que los productos aparezcan en la tienda.
+                </p>
+            }
+
+        </div>
+
+    </section>
+
+    <!-- Últimos productos ingresados -->
+    <section class="outshot-panel">
+
+        <div class="panel-header">
+            <h2>Ingresados recientemente</h2>
+            <p>Los últimos 5 productos registrados.</p>
+        </div>
+
+        <div class="panel-body">
+
+            @if (Model.Recientes.Any())
+            {
+                <ul class="producto-reciente-lista">
+
+                    @foreach (var producto in Model.Recientes)
+                    {
+                        <li>
+                            <div>
+                                <strong>@producto.Nombre</strong>
+                                <span class="producto-reciente-fecha">
+                                    @(producto.Categoria?.Nombre ?? "Sin categoría") ·
+                                    @producto.FechaRegistro.ToString("dd/MM/yyyy")
+                                </span>
+                            </div>
+
+                            @if (!producto.Activo)
+                            {
+                                <span class="status-inactive">Inactivo</span>
+                            }
+                            else if (producto.Inventario == null)
+                            {
+                                <span class="status-warning">Sin inventario</span>
+                            }
+                            else if (producto.Inventario.Existencias == 0)
+                            {
+                                <span class="status-inactive">Agotado</span>
+                            }
+                            else
+                            {
+                                <span class="status-active">En tienda</span>
+                            }
+                        </li>
+                    }
+
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    Todavía no hay productos registrados.
+                </p>
+            }
+
+        </div>
+
+    </section>
+
+</div>
