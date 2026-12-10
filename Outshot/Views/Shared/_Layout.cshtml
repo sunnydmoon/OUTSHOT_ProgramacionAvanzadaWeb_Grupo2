@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -37,16 +36,35 @@
                         </a>
                     </li>
 
-                    @if (!User.Identity!.IsAuthenticated ||
+                    <!-- Categorías públicas -->
+                    <li>
+                        <a asp-controller="Categorias"
+                           asp-action="Catalogo">
+                            <span class="outshot-menu-icon">◇</span>
+                            <span>Categorías</span>
+                        </a>
+                    </li>
+
+                    <!-- Administración exclusiva -->
+                    @if (User.Identity!.IsAuthenticated &&
                          User.IsInRole("Administrador"))
                     {
                         <li>
-                            <a asp-controller="Categorias"
+                            <a asp-controller="Productos"
                                asp-action="Index">
-                                <span class="outshot-menu-icon">◇</span>
-                                <span>Categorías</span>
+                                <span class="outshot-menu-icon">▢</span>
+                                <span>Administrar productos</span>
                             </a>
                         </li>
+
+                        <li>
+                            <a asp-controller="Categorias"
+                               asp-action="Index">
+                                <span class="outshot-menu-icon">⚙</span>
+                                <span>Gestión de categorías</span>
+                            </a>
+                        </li>
+
                         <li>
                             <a asp-controller="Inventarios"
                                asp-action="Index">
@@ -64,14 +82,14 @@
                         </li>
                     }
 
+                    <!-- Catálogo público -->
                     <li>
                         <a asp-controller="Productos"
-                           asp-action="Index">
+                           asp-action="Catalogo">
                             <span class="outshot-menu-icon">▢</span>
-                            <span>Productos</span>
+                            <span>Catálogo de productos</span>
                         </a>
                     </li>
-
 
                     @if (User.Identity!.IsAuthenticated)
                     {

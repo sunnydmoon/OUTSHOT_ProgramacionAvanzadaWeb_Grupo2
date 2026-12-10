@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using Outshot.Data;
 using Outshot.Models;
 
+[Authorize(Roles = "Administrador")]
 public class ProductosController : Controller
 {
     private readonly OutshotContext _context;
@@ -18,6 +20,42 @@ public class ProductosController : Controller
         _environment = environment;
     }
 
+    // Catálogo público: permite consultar productos activos.
+    [AllowAnonymous]
+    public async Task<IActionResult> Catalogo()
+    {
+        var productos = await _context.Productos
+            .Include(p => p.Categoria)
+            .Where(p => p.Activo)
+            .OrderBy(p => p.Nombre)
+            .ToListAsync();
+
+        return View(productos);
+    }
+
+    // Catálogo público de productos filtrado por categoría.
+    [AllowAnonymous]
+    public async Task<IActionResult> PorCategoria(int id)
+    {
+        var categoria = await _context.Categorias
+            .FirstOrDefaultAsync(c =>
+                c.CategoriaId == id && c.Activo);
+
+        if (categoria == null)
+            return NotFound();
+
+        var productos = await _context.Productos
+            .Include(p => p.Categoria)
+            .Where(p => p.Activo && p.CategoriaId == id)
+            .OrderBy(p => p.Nombre)
+            .ToListAsync();
+
+        ViewData["CategoriaNombre"] = categoria.Nombre;
+
+        return View("Catalogo", productos);
+    }
+
+    // Administración: solo administrador.
     public async Task<IActionResult> Index()
     {
         var productos = await _context.Productos
@@ -29,6 +67,7 @@ public class ProductosController : Controller
         return View(productos);
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -36,7 +75,8 @@ public class ProductosController : Controller
 
         var producto = await _context.Productos
             .Include(p => p.Categoria)
-            .FirstOrDefaultAsync(p => p.ProductoId == id);
+            .FirstOrDefaultAsync(p =>
+                p.ProductoId == id && p.Activo);
 
         if (producto == null)
             return NotFound();
