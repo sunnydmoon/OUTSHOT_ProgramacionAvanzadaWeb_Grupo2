@@ -198,6 +198,22 @@
                     </a>
                 }
 
+                @if (!esAdministrador && pedidoPendiente)
+                {
+                    <form asp-action="CancelarPendiente"
+                          asp-route-id="@Model.PedidoId"
+                          method="post"
+                          class="d-inline"
+                          onsubmit="return confirm('¿Estás seguro de que deseás eliminar este pedido? Esta acción no se puede deshacer.');">
+
+                        <button type="submit"
+                                class="btn btn-outline-danger">
+                            Eliminar pedido
+                        </button>
+
+                    </form>
+                }
+
                 <a asp-action="Index"
                    class="btn btn-secondary">
                     Volver al listado
@@ -206,5 +222,6 @@
             </div>
 
         </div>
+
     </section>
 </div>
