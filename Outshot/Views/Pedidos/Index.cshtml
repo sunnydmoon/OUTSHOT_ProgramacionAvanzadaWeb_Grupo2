@@ -33,6 +33,13 @@
 
     <div class="panel-body">
 
+        @if (TempData["MensajePedido"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["MensajePedido"]
+            </div>
+        }
+
         <div class="mb-3">
             <a asp-action="Create" class="outshot-btn">
                 Nuevo pedido
@@ -117,6 +124,24 @@
                                                 Eliminar
                                             </a>
                                         }
+                                        else if (string.Equals(
+                                            item.Estado,
+                                            "Pendiente",
+                                            StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <form asp-action="CancelarPendiente"
+                                                  asp-route-id="@item.PedidoId"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('¿Estás seguro de que deseás eliminar este pedido? Esta acción no se puede deshacer.');">
+
+                                                <button type="submit"
+                                                        class="btn btn-link text-danger p-0">
+                                                    Eliminar
+                                                </button>
+
+                                            </form>
+                                        }
 
                                     </div>
                                 </td>
@@ -143,7 +168,5 @@
             </table>
 
         </div>
-
     </div>
-
 </div>

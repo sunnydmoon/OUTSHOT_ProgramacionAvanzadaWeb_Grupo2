@@ -1,88 +1,593 @@
 @{
     ViewData["Title"] = "Inicio";
+    bool esAdministrador = User.IsInRole("Administrador");
+    bool estaAutenticado = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="page-header">
-    <h1 class="page-title">@(User.IsInRole("Administrador") ? "Panel administrativo" : "Inicio")</h1>
-    <p class="page-subtitle">
-        @(User.IsInRole("Administrador") ? "Gestión general de OUTSHOT" : "Explorá OUTSHOT")
-    </p>
-</div>
+@if (esAdministrador)
+{
+    <div class="page-header">
+        <h1 class="page-title">Panel administrativo</h1>
+        <p class="page-subtitle">Gestión general de OUTSHOT</p>
+    </div>
 
-<section class="outshot-welcome">
-    <h1>Bienvenido a OUTSHOT</h1>
-    <p>
-        @(User.IsInRole("Administrador") ? "Administrá la información de la tienda desde un solo lugar." : "Explorá nuestros productos y categorías desde un solo lugar.")
-    </p>
-</section>
+    <section class="outshot-welcome">
+        <h1>Bienvenido a OUTSHOT</h1>
+        <p>Administrá la información de la tienda desde un solo lugar.</p>
+    </section>
 
-<div class="module-grid">
+    <div class="module-grid">
+        <a asp-controller="Categorias"
+           asp-action="Index"
+           class="module-card">
+            <div class="module-card-icon">◇</div>
+            <h3>Categorías</h3>
+            <p>Organizá las categorías utilizadas para clasificar los productos de la tienda.</p>
+        </a>
 
-    <a asp-controller="Categorias"
-       asp-action="Index"
-       class="module-card">
+        <a asp-controller="Productos"
+           asp-action="Index"
+           class="module-card">
+            <div class="module-card-icon">▢</div>
+            <h3>Productos</h3>
+            <p>Registrá y administrá las prendas disponibles dentro del catálogo de OUTSHOT.</p>
+        </a>
 
-        <div class="module-card-icon">
-            ◇
-        </div>
-
-        <h3>Categorías</h3>
-
-        <p>
-            @(User.IsInRole("Administrador") ? "Organizá las categorías utilizadas para clasificar" : "Explorá las categorías que agrupan")
-            los productos de la tienda.
-        </p>
-    </a>
-
-    <a asp-controller="Productos"
-       asp-action="Index"
-       class="module-card">
-
-        <div class="module-card-icon">
-            ▢
-        </div>
-
-        <h3>Productos</h3>
-
-        <p>
-            @(User.IsInRole("Administrador") ? "Registrá y administrá las prendas disponibles" : "Consultá las prendas disponibles")
-            dentro del catálogo de OUTSHOT.
-        </p>
-    </a>
-
-    @if (User.IsInRole("Administrador"))
-    {
         <a asp-controller="Inventarios"
            asp-action="Index"
            class="module-card">
-
-            <div class="module-card-icon">
-                ▦
-            </div>
-
+            <div class="module-card-icon">▦</div>
             <h3>Inventario</h3>
-
-            <p>
-                Controlá existencias, stock mínimo y movimientos
-                de entrada y salida.
-            </p>
+            <p>Controlá existencias, stock mínimo y movimientos de entrada y salida.</p>
         </a>
 
         <a asp-controller="Reportes"
            asp-action="Dashboard"
            class="module-card">
+            <div class="module-card-icon">◔</div>
+            <h3>Reportes</h3>
+            <p>Consultá los indicadores de ventas e inventario de la tienda.</p>
+        </a>
+    </div>
+}
+else
+{
+    <div class="outshot-store-home">
+        <div class="outshot-store-top">
+            <span>OUTSHOT</span>
+            <span>MODA PARA TU DÍA A DÍA</span>
+        </div>
 
-            <div class="module-card-icon">
-                ◔
+        <section class="outshot-store-hero">
+            <div class="outshot-store-copy">
+                <span class="outshot-store-eyebrow">DESCUBRÍ TU ESTILO</span>
+
+                <h1>
+                    Tu ropa.<br />
+                    Tu estilo.<br />
+                    <span>Tu momento.</span>
+                </h1>
+
+                <p>
+                    Prendas para combinar a tu manera.
+                    Explorá nuestro catálogo y encontrá
+                    algo que vaya con vos.
+                </p>
+
+                <div class="outshot-store-buttons">
+                    <a asp-controller="Productos"
+                       asp-action="Index"
+                       class="outshot-store-primary">
+                        Explorar productos <span aria-hidden="true">→</span>
+                    </a>
+
+                    @if (estaAutenticado)
+                    {
+                        <a asp-controller="Pedidos"
+                           asp-action="Index"
+                           class="outshot-store-secondary">
+                            Mis pedidos
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Autenticacion"
+                           asp-action="Registro"
+                           class="outshot-store-secondary">
+                            Crear cuenta
+                        </a>
+                    }
+                </div>
             </div>
 
-            <h3>Reportes</h3>
+            <div class="outshot-store-art" aria-label="Presentación de moda OUTSHOT">
+                <div class="outshot-store-art-circle"></div>
 
-            <p>
-                Consultá los indicadores de ventas e inventario
-                de la tienda.
-            </p>
-        </a>
-    }
+                <div class="outshot-store-art-card">
+                    <div class="outshot-store-art-label">OUTSHOT COLLECTION</div>
 
-</div>
+                    <svg viewBox="0 0 360 390"
+                         role="img"
+                         aria-label="Ilustración de prendas de vestir"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="180" cy="355" rx="132" ry="16" fill="#b96e96" opacity=".16" />
+
+                        <g transform="translate(20 15) rotate(-12 160 170)">
+                            <path d="M100 70 L138 45 L160 65 L182 45 L220 70 L270 125 L235 157 L211 135 L211 305 L109 305 L109 135 L85 157 L50 125 Z"
+                                  fill="#fff9f4"
+                                  stroke="#e3c5d0"
+                                  stroke-width="3" />
+                            <path d="M138 45 Q160 94 182 45"
+                                  fill="none"
+                                  stroke="#d9b9c6"
+                                  stroke-width="3" />
+                            <path d="M110 135 L210 135"
+                                  stroke="#eedce2"
+                                  stroke-width="2" />
+                            <text x="160" y="195"
+                                  text-anchor="middle"
+                                  fill="#a9437e"
+                                  font-family="Arial, sans-serif"
+                                  font-size="21"
+                                  font-weight="bold">OUTSHOT</text>
+                            <text x="160" y="212"
+                                  text-anchor="middle"
+                                  fill="#b47e9b"
+                                  font-family="Arial, sans-serif"
+                                  font-size="8"
+                                  letter-spacing="3">EVERYDAY STYLE</text>
+                        </g>
+
+                        <g transform="translate(182 95) rotate(13 65 110)">
+                            <path d="M25 15 L110 15 L128 80 L115 250 L70 250 L65 145 L60 250 L15 250 L2 80 Z"
+                                  fill="#5d4b68"
+                                  stroke="#453750"
+                                  stroke-width="3" />
+                            <path d="M25 15 L65 145 L110 15"
+                                  fill="none"
+                                  stroke="#8e7b99"
+                                  stroke-width="3" />
+                            <path d="M65 145 L65 250"
+                                  stroke="#453750"
+                                  stroke-width="2" />
+                            <path d="M20 45 L110 45"
+                                  stroke="#84708e"
+                                  stroke-width="3" />
+                        </g>
+                    </svg>
+
+                    <div class="outshot-store-art-bottom">
+                        <span>WEAR YOUR STYLE</span>
+                        <span>OUTSHOT ®</span>
+                    </div>
+                </div>
+
+                <div class="outshot-store-sticker">BE<br />YOU.</div>
+            </div>
+        </section>
+
+        <div class="outshot-store-strip">
+            <span>ESTILO PROPIO</span>
+            <span aria-hidden="true">✦</span>
+            <span>COMBINÁ A TU MANERA</span>
+            <span aria-hidden="true">✦</span>
+            <span>DESCUBRÍ OUTSHOT</span>
+        </div>
+
+        <section class="outshot-store-explore">
+            <div class="outshot-store-heading">
+                <div>
+                    <span class="outshot-store-eyebrow">ENCONTRÁ LO TUYO</span>
+                    <h2>¿Qué querés explorar?</h2>
+                    <p>Conocé las prendas y las opciones que tenemos en OUTSHOT.</p>
+                </div>
+            </div>
+
+            <div class="outshot-store-grid">
+                <a asp-controller="Productos"
+                   asp-action="Index"
+                   class="outshot-store-tile outshot-store-tile-products">
+                    <span class="outshot-store-tile-number">01 / CATÁLOGO</span>
+                    <div>
+                        <span class="outshot-store-tile-symbol">✳</span>
+                        <h3>Descubrí nuestras prendas</h3>
+                        <p>Explorá los productos disponibles en la tienda.</p>
+                        <span class="outshot-store-tile-link">
+                            Ver productos <span aria-hidden="true">↗</span>
+                        </span>
+                    </div>
+                </a>
+
+                <a asp-controller="Categorias"
+                   asp-action="Index"
+                   class="outshot-store-tile outshot-store-tile-categories">
+                    <span class="outshot-store-tile-number">02 / CATEGORÍAS</span>
+                    <div>
+                        <span class="outshot-store-tile-symbol">◇</span>
+                        <h3>Encontrá tu estilo</h3>
+                        <p>Conocé las categorías de nuestro catálogo.</p>
+                        <span class="outshot-store-tile-link">
+                            Ver categorías <span aria-hidden="true">↗</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="outshot-store-footer">
+            <div>
+                <span class="outshot-store-eyebrow">OUTSHOT</span>
+                <h2>Lo importante es que sea tu estilo.</h2>
+                <p>Elegí tus prendas favoritas y hacelas parte de tu día a día.</p>
+            </div>
+
+            <a asp-controller="Productos"
+               asp-action="Index"
+               class="outshot-store-primary">
+                Ver catálogo <span aria-hidden="true">→</span>
+            </a>
+        </section>
+    </div>
+
+    <style>
+        .outshot-store-home {
+            width: 100%;
+            color: #29212a;
+        }
+
+        .outshot-store-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #ad477f;
+        }
+
+        .outshot-store-hero {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            min-height: 440px;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #fbe9f1;
+        }
+
+        .outshot-store-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px 38px;
+        }
+
+        .outshot-store-eyebrow {
+            display: inline-block;
+            color: #b03c7e;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .outshot-store-copy h1 {
+            margin: 20px 0;
+            font-size: clamp(40px, 4.6vw, 70px);
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -2.5px;
+        }
+
+        .outshot-store-copy h1 span {
+            color: #d64b96;
+        }
+
+        .outshot-store-copy p {
+            max-width: 370px;
+            margin: 0 0 28px;
+            color: #665b64;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .outshot-store-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .outshot-store-primary,
+        .outshot-store-secondary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 45px;
+            padding: 12px 19px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: background-color .15s ease;
+        }
+
+        .outshot-store-primary {
+            background: #29212a;
+            color: #fff;
+        }
+
+        .outshot-store-primary:hover {
+            background: #b93682;
+            color: #fff;
+        }
+
+        .outshot-store-secondary {
+            border: 1px solid #cfa5ba;
+            color: #442f3c;
+            background: rgba(255, 255, 255, .5);
+        }
+
+        .outshot-store-secondary:hover {
+            background: #fff;
+            color: #442f3c;
+        }
+
+        .outshot-store-art {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            overflow: hidden;
+            background: #f4c9de;
+        }
+
+        .outshot-store-art-circle {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: #fce4ee;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .outshot-store-art-card {
+            position: relative;
+            width: min(78%, 310px);
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            background: rgba(255, 255, 255, .38);
+            transform: rotate(-5deg);
+        }
+
+        .outshot-store-art-card svg {
+            display: block;
+            width: 100%;
+            max-height: 320px;
+        }
+
+        .outshot-store-art-label,
+        .outshot-store-art-bottom {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #9e4e7c;
+        }
+
+        .outshot-store-art-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .outshot-store-sticker {
+            position: absolute;
+            right: 6%;
+            top: 12%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: #e64b9e;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1;
+            font-weight: 900;
+            text-align: center;
+            transform: rotate(12deg);
+        }
+
+        .outshot-store-strip {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding: 17px;
+            background: #29212a;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .outshot-store-strip span:nth-child(even) {
+            color: #f19bc9;
+        }
+
+        .outshot-store-explore {
+            padding: 48px 0 10px;
+        }
+
+        .outshot-store-heading {
+            margin-bottom: 24px;
+        }
+
+        .outshot-store-heading h2 {
+            margin: 9px 0;
+            font-size: clamp(26px, 3vw, 36px);
+            font-weight: 850;
+            letter-spacing: -1px;
+        }
+
+        .outshot-store-heading p {
+            margin: 0;
+            color: #777078;
+            font-size: 14px;
+        }
+
+        .outshot-store-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .outshot-store-tile {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            padding: 25px;
+            border-radius: 14px;
+            color: #2d2430;
+            text-decoration: none;
+            transition: transform .15s ease;
+        }
+
+        .outshot-store-tile:hover {
+            transform: translateY(-3px);
+            color: #2d2430;
+        }
+
+        .outshot-store-tile-products {
+            background: #f8d5e5;
+        }
+
+        .outshot-store-tile-categories {
+            background: #eee2ed;
+        }
+
+        .outshot-store-tile-number {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #965875;
+        }
+
+        .outshot-store-tile-symbol {
+            display: block;
+            margin-bottom: 10px;
+            color: #b93682;
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        .outshot-store-tile h3 {
+            margin: 0 0 8px;
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .outshot-store-tile p {
+            max-width: 280px;
+            margin-bottom: 17px;
+            color: #685d68;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .outshot-store-tile-link {
+            font-size: 13px;
+            font-weight: 800;
+            color: #9f326e;
+        }
+
+        .outshot-store-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-top: 35px;
+            padding: 32px;
+            border-radius: 14px;
+            background: #fff1f7;
+        }
+
+        .outshot-store-footer h2 {
+            margin: 10px 0;
+            font-size: clamp(23px, 2.5vw, 30px);
+            font-weight: 850;
+            letter-spacing: -.7px;
+        }
+
+        .outshot-store-footer p {
+            margin: 0;
+            color: #756874;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 1100px) {
+            .outshot-store-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .outshot-store-copy {
+                padding: 40px 30px;
+            }
+
+            .outshot-store-art {
+                min-height: 350px;
+            }
+        }
+
+        @@media (max-width: 650px) {
+            .outshot-store-top {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .outshot-store-copy {
+                padding: 35px 22px;
+            }
+
+            .outshot-store-copy h1 {
+                font-size: 45px;
+            }
+
+            .outshot-store-art {
+                min-height: 310px;
+            }
+
+            .outshot-store-art-circle {
+                width: 290px;
+                height: 290px;
+            }
+
+            .outshot-store-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .outshot-store-tile {
+                min-height: 240px;
+            }
+
+            .outshot-store-strip {
+                gap: 12px;
+                font-size: 9px;
+            }
+
+            .outshot-store-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 25px;
+            }
+        }
+    </style>
+}

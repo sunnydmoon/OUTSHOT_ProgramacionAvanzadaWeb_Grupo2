@@ -15,7 +15,6 @@
 </head>
 
 <body>
-
     <div class="outshot-layout">
 
         <aside class="outshot-sidebar">
@@ -47,6 +46,10 @@
                                 <span>Categorías</span>
                             </a>
                         </li>
+                    }
+
+                    @if (User.IsInRole("Administrador"))
+                    {
                         <li>
                             <a asp-controller="Inventarios"
                                asp-action="Index">
@@ -71,7 +74,6 @@
                             <span>Productos</span>
                         </a>
                     </li>
-
 
                     @if (User.Identity!.IsAuthenticated)
                     {
@@ -107,13 +109,11 @@
 
                 </ul>
             </nav>
-
         </aside>
 
         <div class="outshot-content">
 
             <header class="outshot-topbar">
-
                 <div class="outshot-user">
 
                     @if (User.Identity!.IsAuthenticated)
@@ -155,7 +155,6 @@
                     }
 
                 </div>
-
             </header>
 
             <main class="outshot-main">
@@ -163,7 +162,6 @@
             </main>
 
         </div>
-
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

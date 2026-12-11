@@ -564,6 +564,88 @@ public class PedidosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // POST: Pedidos/CancelarPendiente/5
+    [HttpPost]
+    [Authorize(Roles = "Cliente")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CancelarPendiente(int id)
+    {
+        await using var transaccion =
+            await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            var pedido = await _context.Pedidos
+                .Include(p => p.DetallePedidos)
+                    .ThenInclude(d => d.Producto)
+                        .ThenInclude(p => p.Inventario)
+                .FirstOrDefaultAsync(p => p.PedidoId == id);
+
+            if (pedido == null)
+                return NotFound();
+
+            if (!EsPedidoPropio(pedido))
+                return Forbid();
+
+            if (!string.Equals(
+                pedido.Estado,
+                "Pendiente",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                TempData["ErrorPedido"] =
+                    "Solo se pueden eliminar pedidos pendientes.";
+
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            foreach (var detalle in pedido.DetallePedidos)
+            {
+                var inventario = detalle.Producto?.Inventario;
+
+                if (inventario == null)
+                {
+                    await transaccion.RollbackAsync();
+
+                    TempData["ErrorPedido"] =
+                        "No se pudo devolver un producto al inventario.";
+
+                    return RedirectToAction(nameof(Details), new { id });
+                }
+
+                inventario.Existencias += detalle.Cantidad;
+                inventario.UltimaActualizacion = DateTime.Now;
+
+                RegistrarMovimiento(
+                    inventario,
+                    pedido.UsuarioId,
+                    "Entrada",
+                    detalle.Cantidad,
+                    "Devolución por cancelación del pedido #" +
+                    pedido.PedidoId
+                );
+            }
+
+            _context.DetallesPedidos.RemoveRange(pedido.DetallePedidos);
+            _context.Pedidos.Remove(pedido);
+
+            await _context.SaveChangesAsync();
+            await transaccion.CommitAsync();
+
+            TempData["MensajePedido"] =
+                "El pedido pendiente se eliminó correctamente.";
+
+            return RedirectToAction(nameof(Index));
+        }
+        catch
+        {
+            await transaccion.RollbackAsync();
+
+            TempData["ErrorPedido"] =
+                "No fue posible eliminar el pedido.";
+
+            return RedirectToAction(nameof(Details), new { id });
+        }
+    }
 
     // POST: Pedidos/Confirmar/5
     [HttpPost]
@@ -606,7 +688,6 @@ public class PedidosController : Controller
 
         return RedirectToAction(nameof(Details), new { id });
     }
-
 
     // Registrar movimientos de inventario.
     private void RegistrarMovimiento(

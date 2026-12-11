@@ -1,3 +1,4 @@
+
 :root {
     --outshot-pink: #e94ca5;
     --outshot-pink-dark: #b93682;
@@ -32,11 +33,6 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
-
-/* =========================
-   ESTRUCTURA PRINCIPAL
-   ========================= */
-
 .outshot-layout {
     min-height: 100vh;
     display: flex;
@@ -63,11 +59,6 @@ body {
     padding: 32px 38px;
 }
 
-
-/* =========================
-   LOGO
-   ========================= */
-
 .outshot-logo {
     display: block;
     margin-bottom: 32px;
@@ -83,11 +74,6 @@ body {
     .outshot-logo:hover {
         color: var(--outshot-pink-dark);
     }
-
-
-/* =========================
-   MENÚ LATERAL
-   ========================= */
 
 .outshot-menu {
     list-style: none;
@@ -123,11 +109,6 @@ body {
     font-size: 17px;
 }
 
-
-/* =========================
-   BARRA SUPERIOR
-   ========================= */
-
 .outshot-topbar {
     height: 66px;
     background-color: var(--outshot-white);
@@ -158,11 +139,6 @@ body {
     font-weight: 700;
 }
 
-
-/* =========================
-   TÍTULOS
-   ========================= */
-
 .page-header {
     margin-bottom: 26px;
 }
@@ -179,11 +155,6 @@ body {
     color: var(--outshot-gray);
     font-size: 14px;
 }
-
-
-/* =========================
-   HOME ADMINISTRADOR
-   ========================= */
 
 .outshot-welcome {
     background-color: var(--outshot-yellow);
@@ -251,11 +222,6 @@ body {
     font-size: 19px;
 }
 
-
-/* =========================
-   CONTENEDORES DE MÓDULOS
-   ========================= */
-
 .module-layout {
     display: grid;
     grid-template-columns: minmax(290px, 0.8fr) minmax(460px, 1.6fr);
@@ -294,11 +260,6 @@ body {
 .panel-body {
     padding: 12px 22px 24px;
 }
-
-
-/* =========================
-   FORMULARIOS
-   ========================= */
 
 .form-group {
     margin-bottom: 16px;
@@ -350,11 +311,6 @@ body {
     font-size: 12px;
 }
 
-
-/* =========================
-   BOTONES
-   ========================= */
-
 .btn {
     border-radius: 9px;
     font-weight: 650;
@@ -404,11 +360,6 @@ body {
         color: white;
     }
 
-
-/* =========================
-   TABLAS
-   ========================= */
-
 .table {
     margin-bottom: 0;
     color: var(--outshot-black);
@@ -441,11 +392,6 @@ body {
         background-color: #fffafd;
     }
 
-
-/* =========================
-   ACCIONES
-   ========================= */
-
 .table-actions {
     display: flex;
     gap: 7px;
@@ -461,11 +407,6 @@ body {
         .table-actions a:hover {
             text-decoration: underline;
         }
-
-
-/* =========================
-   ESTADOS
-   ========================= */
 
 .status-active {
     display: inline-block;
@@ -486,11 +427,6 @@ body {
     font-size: 12px;
     font-weight: 700;
 }
-
-
-/* =========================
-   DETALLES
-   ========================= */
 
 .outshot-details {
     max-width: 760px;
@@ -520,11 +456,6 @@ body {
         color: var(--outshot-black);
     }
 
-
-/* =========================
-   LINKS
-   ========================= */
-
 a {
     color: var(--outshot-pink-dark);
 }
@@ -532,11 +463,6 @@ a {
     a:hover {
         color: #8e2864;
     }
-
-
-/* =========================
-   RESPONSIVE
-   ========================= */
 
 @media (max-width: 992px) {
     .module-grid {
@@ -580,11 +506,6 @@ a {
         overflow-x: auto;
     }
 }
-
-
-/* =========================
-   INVENTARIO Y REPORTES
-   ========================= */
 
 .status-warning {
     display: inline-block;
@@ -764,14 +685,6 @@ a {
     border-radius: 20px;
 }
 
-.hbar-fill-success {
-    background-color: var(--outshot-green);
-}
-
-.hbar-fill-danger {
-    background-color: var(--outshot-red);
-}
-
 @media (max-width: 992px) {
     .kpi-grid,
     .kpi-grid-3 {
@@ -792,4 +705,161 @@ a {
 
 .module-layout.single-column {
     grid-template-columns: minmax(0, 1fr);
+}
+
+.outshot-home-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.outshot-home-content {
+    padding: 20px 0;
+}
+
+.outshot-home-label {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #a63b80;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.outshot-home-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.outshot-home-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 530px;
+    margin-bottom: 26px;
+}
+
+.outshot-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.outshot-home-visual {
+    min-height: 300px;
+    padding: 20px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #f8dce9, #e7b4d1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.outshot-home-visual-inner {
+    width: 100%;
+    min-height: 250px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.outshot-home-visual-brand {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #983572;
+}
+
+.outshot-home-visual-text {
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #ffffff;
+    line-height: 1.2;
+    margin: 14px 0;
+}
+
+.outshot-home-visual-subtitle {
+    color: #79335e;
+    font-size: 13px;
+}
+
+.outshot-home-section {
+    margin-top: 36px;
+}
+
+.outshot-home-section-heading {
+    margin-bottom: 22px;
+}
+
+    .outshot-home-section-heading h2 {
+        font-size: 24px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .outshot-home-section-heading p {
+        color: #777;
+        margin: 0;
+    }
+
+.outshot-home-bottom {
+    margin-top: 38px;
+    padding: 30px;
+    border: 1px solid #ecd8e4;
+    border-radius: 12px;
+    background: #fff9fc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+    .outshot-home-bottom h2 {
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 10px;
+    }
+
+    .outshot-home-bottom p {
+        color: #777;
+        margin: 0;
+    }
+
+@media (max-width: 900px) {
+    .outshot-home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .outshot-home-visual {
+        min-height: 220px;
+    }
+
+    .outshot-home-visual-inner {
+        min-height: 180px;
+    }
+
+    .outshot-home-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .outshot-home-content h1 {
+        font-size: 34px;
+    }
+
+    .outshot-home-bottom {
+        padding: 22px;
+    }
 }
