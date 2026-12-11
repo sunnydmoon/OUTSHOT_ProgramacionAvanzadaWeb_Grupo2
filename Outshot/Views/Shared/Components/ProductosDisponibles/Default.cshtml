@@ -13,12 +13,15 @@
                 </p>
             </div>
 
-            <a asp-controller="Inventarios"
-               asp-action="Index"
-               asp-route-estado="disponible"
-               class="btn btn-outline-dark btn-sm">
-                Ver inventario
-            </a>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a asp-controller="Inventarios"
+                   asp-action="Index"
+                   asp-route-estado="disponible"
+                   class="btn btn-outline-dark btn-sm">
+                    Ver inventario
+                </a>
+            }
         </div>
 
         <div class="panel-body">
@@ -47,6 +50,7 @@
                             </div>
 
                             <div class="producto-mini-info">
+
                                 <span class="producto-mini-categoria">
                                     @(producto.Categoria?.Nombre ?? "Sin categoría")
                                 </span>
